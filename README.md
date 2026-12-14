@@ -1,4 +1,34 @@
-# SoundCloud Following Cleanup Script
+# SoundCloud Following Cleanup
 
-1. Paste it into your browser console.
-2. Execute.
+A browser-console script that bulk-unfollows accounts on SoundCloud.
+
+## Warning
+
+- Unfollowing is permanent. SoundCloud has no undo, so run the dry run first and read the list before doing it for real.
+- This automates clicks on your own account. Use at your own risk. The script waits 0.5-1s between unfollows to stay polite; don't lower that much.
+
+## How to use
+
+1. Go to https://soundcloud.com/you/following while logged in.
+2. Scroll to the bottom of the page until your whole following list has loaded.
+3. Open the browser console (F12, then the Console tab).
+4. Paste the contents of `cleanup.js` and press Enter.
+5. The first run is a dry run: it lists who it would unfollow and clicks nothing.
+6. To actually unfollow, run `window.SFC_CONFIG = { DRY_RUN: false };` in the console, then paste the script again.
+
+To stop a run partway through, run `window.SFC_STOP = true` in the console.
+
+## Options
+
+Defaults live at the top of `cleanup.js`. Override them in the console before running:
+
+```js
+window.SFC_CONFIG = {
+  DRY_RUN: true,  // true = log only, click nothing
+  SKIP: 100,      // keep the first 100 accounts (top of the list = most recently followed)
+  SLEEP_MIN: 500, // ms to wait between unfollows
+  SLEEP_MAX: 1000,
+};
+```
+
+`SKIP` replaces the old `cleanup-skip-100.js`, which hardcoded skipping the first 100.
