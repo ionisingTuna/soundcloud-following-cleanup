@@ -32,3 +32,22 @@ window.SFC_CONFIG = {
 ```
 
 `SKIP` replaces the old `cleanup-skip-100.js`, which hardcoded skipping the first 100.
+
+## Development
+
+The script is written in TypeScript under `src/`. The paste-able `cleanup.js`
+at the repo root is the bundled build artifact - edit `src/`, then rebuild:
+
+```bash
+npm install
+npm run typecheck   # strict tsc check
+npm test            # unit tests for the core logic (no browser needed)
+npm run build       # regenerates cleanup.js
+```
+
+CI runs the type check, the tests, and verifies the committed `cleanup.js`
+matches the source on every push and pull request.
+
+## License
+
+MIT - see [LICENSE](LICENSE).
