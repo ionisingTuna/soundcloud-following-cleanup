@@ -1,5 +1,11 @@
 # SoundCloud Following Cleanup
 
+![Synthetic dry run list with fictional accounts](screenshot-dry-run.png)
+
+![Synthetic browser console dry run with fictional accounts](screenshot-console.png)
+
+Screenshots above are synthetic illustrations with fictional data only. They are not captures of a real SoundCloud account.
+
 A browser-console script that bulk-unfollows accounts on SoundCloud.
 
 ## Warning
