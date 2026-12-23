@@ -1,5 +1,7 @@
 # SoundCloud Following Cleanup
 
+> Promo video: [Watch the 8 second promo](promo/promo.mp4)
+
 A browser-console script that bulk-unfollows accounts on SoundCloud.
 
 ## Warning
