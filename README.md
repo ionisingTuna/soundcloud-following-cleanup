@@ -57,3 +57,22 @@ matches the source on every push and pull request.
 ## License
 
 MIT - see [LICENSE](LICENSE).
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["src/cleanup.ts: read the Following page"] --> B["src/core.ts: filter badges and plan actions"]
+    B --> C["Dry run: report proposed changes"]
+    B -->|"Only when dry run is disabled"| E["Browser script applies the plan"]
+```
+
+## Local setup
+
+```mermaid
+flowchart TD
+    A["Node.js and npm for development"] --> B["npm ci"]
+    B --> C["npm run typecheck and npm test"]
+    B --> D["npm run build: regenerate cleanup.js"]
+    D --> E["Use the committed browser bundle as documented"]
+```
